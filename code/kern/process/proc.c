@@ -84,7 +84,7 @@ void kernel_thread_entry(void);
 void forkrets(struct trapframe *tf);
 void switch_to(struct context *from, struct context *to);
 
-// lab5 function2 2411870
+// lab5 function2 2411292
 static struct proc_struct *
 alloc_proc(void)
 {
@@ -244,7 +244,7 @@ find_proc(int pid)
     return NULL;
 }
 
-// lab5 function2 2411870
+// lab5 function2 2411292
 int
 kernel_thread(int (*fn)(void *), void *arg, uint32_t clone_flags)
 {
@@ -317,7 +317,7 @@ switch_pgdir(uintptr_t pgdir)
     flush_tlb();
 }
 
-// lab5 function3 2411870
+// lab5 function3 2412219
 static int
 copy_mm(uint32_t clone_flags, struct proc_struct *proc)
 {
@@ -374,7 +374,7 @@ copy_thread(struct proc_struct *proc, uintptr_t esp, struct trapframe *tf)
     proc->context.sp = (uintptr_t)proc->tf;
 }
 
-// lab5 function3 2411870
+// lab5 function3 2412219
 int
 do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe *tf)
 {
@@ -424,7 +424,7 @@ out:
 
 
 
-// lab5 function2 2411870
+// lab5 function2 2411292
 static int
 load_icode(const unsigned char *binary, size_t size, struct mm_struct **mm_store,
            struct trapframe *tf)
@@ -603,6 +603,7 @@ int do_execve(const char *name, size_t len, unsigned char *binary, size_t size)
     return 0;
 }
 
+// lab5 function2 2412219
 int do_wait(int pid, int *code_store)
 {
     if (code_store != NULL && !user_mem_check(current->mm, (uintptr_t)code_store,
@@ -671,7 +672,7 @@ int do_wait(int pid, int *code_store)
 }
 
 
-// lab5 function4 2411870
+// lab5 function4 2412219
 int do_exit(int error_code)
 {
     if (current == idleproc || current == initproc)
@@ -724,12 +725,14 @@ int do_exit(int error_code)
     panic("zombie process resumed");
 }
 
+// lab5 function4 2411870
 int do_yield(void)
 {
     current->need_resched = 1;
     return 0;
 }
 
+// lab5 function4 2411870
 int do_kill(int pid)
 {
     bool intr_flag;
@@ -775,7 +778,7 @@ int do_kill(int pid)
 #define KERNEL_EXECVE2(x, xstart, xsize) __KERNEL_EXECVE2(x, xstart, xsize)
 
 
-// lab5 function2 2411870
+// lab5 function2 2411292
 static int
 kernel_execve(const char *name, unsigned char *binary, size_t size)
 {
