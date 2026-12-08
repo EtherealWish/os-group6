@@ -19,3 +19,9 @@ Thumbs.db
 # ucore 构建产物
 bin/
 obj/
+
+# Local Lab6 verification output
+code/logs/
+code/.qemu.out
+code/.gdb.in
+code/.*.log
