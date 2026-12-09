@@ -1,4 +1,12 @@
 PROJ	:= lab6
+# Run make clean before switching SCHED; default remains Stride.
+SCHED ?= stride
+ifeq ($(filter $(SCHED),stride rr fifo sjf cfs),)
+$(error SCHED must be stride, rr, fifo, sjf or cfs)
+endif
+ifneq ($(SCHED),stride)
+DEFS += -DLAB6_USE_$(shell echo $(SCHED) | tr a-z A-Z)
+endif
 EMPTY	:=
 SPACE	:= $(EMPTY) $(EMPTY)
 SLASH	:= /

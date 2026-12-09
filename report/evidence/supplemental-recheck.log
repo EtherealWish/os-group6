@@ -1,0 +1,6 @@
+stride-priority-local PASS sched result: 1 1 2 2 3
+stride-forktest PASS 
+stride-waitkill PASS 
+stride-priority-10s PASS sched result: 1 2 3 4 5
+rr-priority-10s PASS sched result: 1 1 1 1 1
+All supplemental tests passed.

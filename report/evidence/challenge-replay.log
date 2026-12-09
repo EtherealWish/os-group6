@@ -1,0 +1,183 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000087e00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+(THU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020005c (virtual)
+  etext  0xc0207128 (virtual)
+  edata  0xc02b68c8 (virtual)
+  end    0xc02bb470 (virtual)
+Kernel executable memory footprint: 750KB
+DTB Init
+HartID: 0
+DTB Address: 0x87e00000
+Physical Memory from DTB:
+  Base: 0x0000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+memory management: default_pmm_manager
+physical memory map:
+  memory: 0x0000000008000000, [0x0000000080000000, 0x0000000087ffffff].
+check_alloc_page() succeeded!
+check_pgdir() succeeded!
+check_boot_pgdir() succeeded!
+use SLOB allocator
+kmalloc_init() succeeded!
+check_vma_struct() succeeded!
+check_vmm() succeeded.
+[Challenge boundaries] FIFO/SJF/CFS PASS
+[CFS 15000 ticks] 1000 2000 3000 4000 5000 PASS
+JOB batch FIFO_scheduler id=0 arrival=0 burst=20 first=0 end=20
+JOB batch FIFO_scheduler id=1 arrival=0 burst=2 first=20 end=22
+JOB batch FIFO_scheduler id=2 arrival=0 burst=4 first=22 end=26
+JOB batch FIFO_scheduler id=3 arrival=0 burst=1 first=26 end=27
+JOB batch FIFO_scheduler id=4 arrival=0 burst=3 first=27 end=30
+METRIC batch FIFO_scheduler n=5 wait_sum=95 turn_sum=125 response_sum=95 dispatch=5
+JOB stagger FIFO_scheduler id=0 arrival=0 burst=20 first=0 end=20
+JOB stagger FIFO_scheduler id=1 arrival=2 burst=2 first=20 end=22
+JOB stagger FIFO_scheduler id=2 arrival=4 burst=4 first=22 end=26
+JOB stagger FIFO_scheduler id=3 arrival=6 burst=1 first=26 end=27
+JOB stagger FIFO_scheduler id=4 arrival=8 burst=3 first=27 end=30
+METRIC stagger FIFO_scheduler n=5 wait_sum=75 turn_sum=105 response_sum=75 dispatch=5
+JOB batch SJF_scheduler id=0 arrival=0 burst=20 first=10 end=30
+JOB batch SJF_scheduler id=1 arrival=0 burst=2 first=1 end=3
+JOB batch SJF_scheduler id=2 arrival=0 burst=4 first=6 end=10
+JOB batch SJF_scheduler id=3 arrival=0 burst=1 first=0 end=1
+JOB batch SJF_scheduler id=4 arrival=0 burst=3 first=3 end=6
+METRIC batch SJF_scheduler n=5 wait_sum=20 turn_sum=50 response_sum=20 dispatch=5
+JOB stagger SJF_scheduler id=0 arrival=0 burst=20 first=0 end=20
+JOB stagger SJF_scheduler id=1 arrival=2 burst=2 first=21 end=23
+JOB stagger SJF_scheduler id=2 arrival=4 burst=4 first=26 end=30
+JOB stagger SJF_scheduler id=3 arrival=6 burst=1 first=20 end=21
+JOB stagger SJF_scheduler id=4 arrival=8 burst=3 first=23 end=26
+METRIC stagger SJF_scheduler n=5 wait_sum=70 turn_sum=100 response_sum=70 dispatch=5
+JOB batch RR_scheduler id=0 arrival=0 burst=20 first=0 end=30
+JOB batch RR_scheduler id=1 arrival=0 burst=2 first=5 end=7
+JOB batch RR_scheduler id=2 arrival=0 burst=4 first=7 end=11
+JOB batch RR_scheduler id=3 arrival=0 burst=1 first=11 end=12
+JOB batch RR_scheduler id=4 arrival=0 burst=3 first=12 end=15
+METRIC batch RR_scheduler n=5 wait_sum=45 turn_sum=75 response_sum=35 dispatch=6
+JOB stagger RR_scheduler id=0 arrival=0 burst=20 first=0 end=30
+JOB stagger RR_scheduler id=1 arrival=2 burst=2 first=5 end=7
+JOB stagger RR_scheduler id=2 arrival=4 burst=4 first=7 end=11
+JOB stagger RR_scheduler id=3 arrival=6 burst=1 first=16 end=17
+JOB stagger RR_scheduler id=4 arrival=8 burst=3 first=17 end=20
+METRIC stagger RR_scheduler n=5 wait_sum=35 turn_sum=65 response_sum=25 dispatch=7
+JOB batch stride_scheduler id=0 arrival=0 burst=20 first=10 end=30
+JOB batch stride_scheduler id=1 arrival=0 burst=2 first=8 end=10
+JOB batch stride_scheduler id=2 arrival=0 burst=4 first=4 end=8
+JOB batch stride_scheduler id=3 arrival=0 burst=1 first=3 end=4
+JOB batch stride_scheduler id=4 arrival=0 burst=3 first=0 end=3
+METRIC batch stride_scheduler n=5 wait_sum=25 turn_sum=55 response_sum=25 dispatch=5
+JOB stagger stride_scheduler id=0 arrival=0 burst=20 first=0 end=30
+JOB stagger stride_scheduler id=1 arrival=2 burst=2 first=13 end=15
+JOB stagger stride_scheduler id=2 arrival=4 burst=4 first=5 end=9
+JOB stagger stride_scheduler id=3 arrival=6 burst=1 first=12 end=13
+JOB stagger stride_scheduler id=4 arrival=8 burst=3 first=9 end=12
+METRIC stagger stride_scheduler n=5 wait_sum=29 turn_sum=59 response_sum=19 dispatch=6
+JOB batch CFS_teaching_scheduler id=0 arrival=0 burst=20 first=0 end=30
+JOB batch CFS_teaching_scheduler id=1 arrival=0 burst=2 first=2 end=4
+JOB batch CFS_teaching_scheduler id=2 arrival=0 burst=4 first=4 end=14
+JOB batch CFS_teaching_scheduler id=3 arrival=0 burst=1 first=6 end=7
+JOB batch CFS_teaching_scheduler id=4 arrival=0 burst=3 first=7 end=10
+METRIC batch CFS_teaching_scheduler n=5 wait_sum=35 turn_sum=65 response_sum=19 dispatch=8
+JOB stagger CFS_teaching_scheduler id=0 arrival=0 burst=20 first=0 end=30
+JOB stagger CFS_teaching_scheduler id=1 arrival=2 burst=2 first=4 end=6
+JOB stagger CFS_teaching_scheduler id=2 arrival=4 burst=4 first=6 end=16
+JOB stagger CFS_teaching_scheduler id=3 arrival=6 burst=1 first=8 end=9
+JOB stagger CFS_teaching_scheduler id=4 arrival=8 burst=3 first=9 end=12
+METRIC stagger CFS_teaching_scheduler n=5 wait_sum=23 turn_sum=53 response_sum=7 dispatch=8
+JOB unknown SJF_scheduler id=0 arrival=0 burst=20 first=0 end=20
+JOB unknown SJF_scheduler id=1 arrival=0 burst=2 first=20 end=22
+JOB unknown SJF_scheduler id=2 arrival=0 burst=4 first=22 end=26
+JOB unknown SJF_scheduler id=3 arrival=0 burst=1 first=26 end=27
+JOB unknown SJF_scheduler id=4 arrival=0 burst=3 first=27 end=30
+METRIC unknown SJF_scheduler n=5 wait_sum=95 turn_sum=125 response_sum=95 dispatch=5
+[Challenge tests] ALL PASS
+sched class: stride_scheduler
+++ setup timer interrupts
+kernel_execve: pid = 2, name = "priority".
+set priority to 6
+main: fork ok,now need to wait pids.
+set priority to 5
+set priority to 4
+set priority to 3
+set priority to 2
+set priority to 1
+child pid 3, acc 324000, time 2010
+main: pid 3, acc 324000, time 2030
+child pid 7, acc 1348000, time 2050
+child pid 6, acc 1092000, time 2070
+child pid 5, acc 872000, time 2100
+child pid 4, acc 660000, time 2120
+main: pid 4, acc 660000, time 2140
+main: pid 5, acc 872000, time 2170
+main: pid 6, acc 1092000, time 2190
+main: pid 7, acc 1348000, time 2210
+main: wait pids over
+sched result: 1 2 3 3 4
+all user-mode processes have quit.
+init check memory pass.

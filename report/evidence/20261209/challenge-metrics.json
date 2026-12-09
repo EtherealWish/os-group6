@@ -1,0 +1,90 @@
+[
+  {
+    "case": "batch",
+    "policy": "FIFO_scheduler",
+    "wait": 19.0,
+    "turnaround": 25.0,
+    "response": 19.0,
+    "dispatch": 5
+  },
+  {
+    "case": "stagger",
+    "policy": "FIFO_scheduler",
+    "wait": 15.0,
+    "turnaround": 21.0,
+    "response": 15.0,
+    "dispatch": 5
+  },
+  {
+    "case": "batch",
+    "policy": "SJF_scheduler",
+    "wait": 4.0,
+    "turnaround": 10.0,
+    "response": 4.0,
+    "dispatch": 5
+  },
+  {
+    "case": "stagger",
+    "policy": "SJF_scheduler",
+    "wait": 14.0,
+    "turnaround": 20.0,
+    "response": 14.0,
+    "dispatch": 5
+  },
+  {
+    "case": "batch",
+    "policy": "RR_scheduler",
+    "wait": 9.0,
+    "turnaround": 15.0,
+    "response": 7.0,
+    "dispatch": 6
+  },
+  {
+    "case": "stagger",
+    "policy": "RR_scheduler",
+    "wait": 7.0,
+    "turnaround": 13.0,
+    "response": 5.0,
+    "dispatch": 7
+  },
+  {
+    "case": "batch",
+    "policy": "stride_scheduler",
+    "wait": 5.0,
+    "turnaround": 11.0,
+    "response": 5.0,
+    "dispatch": 5
+  },
+  {
+    "case": "stagger",
+    "policy": "stride_scheduler",
+    "wait": 5.8,
+    "turnaround": 11.8,
+    "response": 3.8,
+    "dispatch": 6
+  },
+  {
+    "case": "batch",
+    "policy": "CFS_teaching_scheduler",
+    "wait": 7.0,
+    "turnaround": 13.0,
+    "response": 3.8,
+    "dispatch": 8
+  },
+  {
+    "case": "stagger",
+    "policy": "CFS_teaching_scheduler",
+    "wait": 4.6,
+    "turnaround": 10.6,
+    "response": 1.4,
+    "dispatch": 8
+  },
+  {
+    "case": "unknown",
+    "policy": "SJF_scheduler",
+    "wait": 19.0,
+    "turnaround": 25.0,
+    "response": 19.0,
+    "dispatch": 5
+  }
+]

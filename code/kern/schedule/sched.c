@@ -50,9 +50,23 @@ static struct run_queue __rq;
 
 void sched_init(void)
 {
+    //lab6 challenge integration 2411870: optional deterministic policy tests.
+#ifdef LAB6_CHALLENGE_TEST
+    extern void test_lab6_challenges(void);
+    test_lab6_challenges();
+#endif
     list_init(&timer_list);
 
-#ifdef LAB6_USE_RR
+#if (defined(LAB6_USE_RR) + defined(LAB6_USE_FIFO) + defined(LAB6_USE_SJF) + defined(LAB6_USE_CFS)) > 1
+#error Select exactly one scheduling policy
+#endif
+#if defined(LAB6_USE_FIFO)
+    sched_class = &fifo_sched_class;
+#elif defined(LAB6_USE_SJF)
+    sched_class = &sjf_sched_class;
+#elif defined(LAB6_USE_CFS)
+    sched_class = &cfs_sched_class;
+#elif defined(LAB6_USE_RR)
     sched_class = &default_sched_class;
 #else
     sched_class = &stride_sched_class;
@@ -95,6 +109,8 @@ void schedule(void)
     bool intr_flag;
     local_intr_save(intr_flag);
     current->need_resched = 0;
+    if (sched_class == &sjf_sched_class && current != idleproc)
+        sjf_finish_burst(current);
     if (current->state == PROC_RUNNABLE) {
         sched_class_enqueue(current);
     }

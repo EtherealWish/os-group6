@@ -42,6 +42,7 @@ struct run_queue
     list_entry_t run_list;
     unsigned int proc_num;
     int max_time_slice;
+    uint64_t min_vruntime; // challenge2: monotonic fairness baseline
     // For lab6 only
     skew_heap_entry_t *lab6_run_pool;
 };
